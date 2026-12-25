@@ -1,5 +1,17 @@
 {
   "name": "odisha-examlab",
   "private": true,
-  "packageManager": "pnpm@11.25.0"
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "supabase": "^3.8.0"
+  },
+  "scripts": {
+    "db:start": "supabase start -x gotrue,realtime,storage-api,imgproxy,mailpit,studio,edge-runtime,logflare,vector,supavisor",
+    "db:stop": "supabase stop",
+    "db:migrate": "supabase migration up",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:types": "sh supabase/types.sh",
+    "db:test-api": "node supabase/check-api.mjs"
+  }
 }

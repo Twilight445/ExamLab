@@ -1,0 +1,41 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+set local search_path=public,extensions;
+select no_plan();
+insert into auth.users(id,raw_user_meta_data) values
+ ('80000000-0000-4000-8000-000000000001','{"role":"admin"}'),
+ ('80000000-0000-4000-8000-000000000002','{}');
+select is((select count(*) from private.user_roles where user_id='80000000-0000-4000-8000-000000000001' and role_name='student'),1::bigint,'automatic student');
+set local role anon;
+select is((select count(*) from exam_families),3::bigint,'published families only');
+select is((select count(*) from exams),1::bigint,'published exams only');
+select throws_ok('select * from profiles','42501',null,'anonymous profiles denied');
+select throws_ok('select * from question_versions','42501',null,'anonymous bank denied');
+select throws_ok('select * from private.question_answer_keys','42501',null,'anonymous keys denied');
+select throws_ok($$select transition_question(gen_random_uuid(),'published')$$,'42501',null,'anon RPC denied');
+
+set local role authenticated;
+set local request.jwt.claims='{"sub":"80000000-0000-4000-8000-000000000001","role":"authenticated","user_metadata":{"role":"admin"}}';
+select is((select count(*) from profiles),1::bigint,'own profile only');
+update profiles set display_name='Synthetic';
+select is((select display_name from profiles),'Synthetic','editable name');
+select throws_ok('update profiles set created_at=now()','42501',null,'protected fields');
+select throws_ok('insert into private.user_roles values(auth.uid(),''admin'')','42501',null,'no escalation');
+select throws_ok('delete from private.audit_logs','42501',null,'no audit deletion');
+select throws_ok('update private.audit_logs set action=''changed''','42501',null,'no audit updates');
+select throws_ok('select * from private.question_explanations','42501',null,'no explanations');
+select throws_ok('select * from question_options join private.question_answer_keys using(version_id)','42501',null,'no key join');
+select throws_ok($$select transition_question('60000000-0000-4000-8000-000000000002','review')$$,'42501',null,'metadata confers no privileges');
+select is((select count(*) from question_versions),1::bigint,'published version visible');
+select is((select count(*) from question_translations),2::bigint,'draft translations hidden');
+select is((select count(*) from option_translations),4::bigint,'published options');
+select throws_ok('delete from question_options','42501',null,'no content edits');
+insert into user_target_exams(user_id,exam_id) select auth.uid(),id from exams;
+select throws_ok($$insert into user_target_exams(user_id,exam_id) select '80000000-0000-4000-8000-000000000002',id from exams$$,'42501',null,'no cross-user target');
+select throws_ok($$insert into user_target_exams(user_id,exam_id) values(auth.uid(),'20000000-0000-4000-8000-000000000002')$$,'42501',null,'no draft target');
+set local request.jwt.claims='{"sub":"80000000-0000-4000-8000-000000000002","role":"authenticated"}';
+select is((select count(*) from user_target_exams),0::bigint,'no cross-user reads');
+select is((select display_name from profiles),null,'no cross-user writes');
+reset role;
+select * from finish();
+rollback;
