@@ -64,3 +64,28 @@ Regenerate types twice with `pnpm db:types` and compare results. Inspect the
 diff for unintended exposed relationships and repeat all frontend gates
 without web environment values. Test backup restoration separately before
 any production migration.
+
+## Accounts
+
+After [Auth setup](../supabase/README.md#student-accounts), use a disposable
+local stack with Mailpit and the default ExamLab Docker project. Never point
+this suite at a hosted service. The CLI stack must be local and the Next.js
+server must use its local API URL. Run the following from the root.
+
+```sh
+pnpm db:test
+pnpm db:test-api
+pnpm --filter web test:unit
+LOCAL_AUTH_TESTS=1 pnpm --filter web test
+```
+
+Without the flag the two Auth integration tests are skipped. They register
+random example.invalid accounts, read loopback Mailpit, advance delivery
+timestamps to test expiry, change a temporary editor grant, simulate an
+expired SDK cookie hint and revoke a synthetic session with local psql.
+They leave disposable accounts and mail behind. Keep test artifacts private.
+Verify wrong passwords, duplicate registration, email resend, reused links,
+interruptions during onboarding, language changes, cross-tab logout, settings
+return paths, authorization failures and shell navigation. SQL tests exercise
+actual target selection with rollback-only fixtures. No verified targets exist
+in the regular seed. No external mail service is tested.

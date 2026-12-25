@@ -61,3 +61,18 @@ export async function databaseExams(): Promise<ExamRepository> {
     },
   };
 }
+
+export async function targetExams(
+  db: Awaited<ReturnType<typeof serverClient>>,
+) {
+  const [options, selected] = await Promise.all([
+    db.rpc("available_targets"),
+    db.from("user_target_exams").select("exam_id"),
+  ]);
+  if (options.error || selected.error) return null;
+  const ids = new Set(selected.data.map((row) => row.exam_id));
+  return options.data.map((option) => ({
+    ...option,
+    selected: ids.has(option.id),
+  }));
+}

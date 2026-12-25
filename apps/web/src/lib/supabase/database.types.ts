@@ -310,21 +310,33 @@ export type Database = {
         Row: {
           created_at: string;
           display_name: string | null;
+          full_name: string | null;
           id: string;
           locale: string;
+          onboarding_completed_at: string | null;
+          onboarding_step: number;
+          updated_at: string;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
           display_name?: string | null;
+          full_name?: string | null;
           id: string;
           locale?: string;
+          onboarding_completed_at?: string | null;
+          onboarding_step?: number;
+          updated_at?: string;
         };
         Update: {
           created_at?: string;
           display_name?: string | null;
+          full_name?: string | null;
           id?: string;
           locale?: string;
+          onboarding_completed_at?: string | null;
+          onboarding_step?: number;
+          updated_at?: string;
         };
         Relationships: [];
       };
@@ -637,6 +649,15 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      available_targets: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          family_en: string;
+          family_or: string;
+          id: string;
+          title: string;
+        }[];
+      };
       create_practice_draft: {
         Args: {
           p_correct: number;
@@ -649,6 +670,18 @@ export type Database = {
           p_topic: string;
         };
         Returns: string;
+      };
+      ensure_profile: { Args: Record<PropertyKey, never>; Returns: undefined };
+      my_roles: { Args: Record<PropertyKey, never>; Returns: string[] };
+      save_account: {
+        Args: {
+          p_action: string;
+          p_display?: string;
+          p_locale?: string;
+          p_name?: string;
+          p_targets?: string[];
+        };
+        Returns: undefined;
       };
       transition_question: {
         Args: { p_state: string; p_version: string };

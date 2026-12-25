@@ -118,3 +118,19 @@ result on retries. Check ownership and release policy before disclosing any
 explanation or answer. Regrading should append an approved audited score
 revision retaining the original outcome. Decide release schedules, interruption
 allowances, randomization, rounding, appeal authority and retention before implementation.
+
+## Phase 1.4 accounts
+
+Migration 20261225000600 extends profiles with nullable full_name for legacy
+accounts, updated_at, onboarding_step and onboarding_completed_at. The Auth
+insert trigger accepts a bounded name, ignores other metadata and provisions
+only student access. A missing profile can be repaired via ensure_profile().
+All user RPCs derive the UUID from auth.uid(). No client supplies an owner.
+
+save_account locks that profile, advances basic → targets → finish and
+atomically replaces preferences in the targets and settings operations.
+An empty selection is valid. available_targets requires published ancestors,
+a non-development family and an individual exam with a verified pattern.
+A restrictive insert policy enforces the same check on direct inserts.
+Duplicate IDs collapse to one selection. Profile edits and target changes
+emit audit events without names or email. my_roles returns only caller roles.

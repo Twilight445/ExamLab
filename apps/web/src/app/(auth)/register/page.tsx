@@ -1,5 +1,5 @@
-import { Info, infoMeta } from "@/components/layout/info";
-export const generateMetadata = () => infoMeta("register", "authText");
-export default function Page() {
-  return <Info title="register" description="authText" />;
+import { GuestPage, guestMeta } from "@/features/account/guest";
+export const generateMetadata = () => guestMeta("register");
+export default async function Page({ searchParams }: PageProps<"/register">) {
+  return <GuestPage operation="register" next={(await searchParams).next} />;
 }

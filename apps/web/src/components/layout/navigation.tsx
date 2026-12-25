@@ -83,10 +83,22 @@ export function MobileNavigation({
     </Sheet>
   );
 }
-export function PublicHeader({ locale }: { locale: Locale }) {
+export function PublicHeader({
+  locale,
+  signedIn,
+}: {
+  locale: Locale;
+  signedIn: boolean;
+}) {
   const path = usePathname(),
     t = dictionary(locale);
   function nav(account: boolean, close?: () => void) {
+    if (account && signedIn)
+      return (
+        <Link href="/dashboard" onClick={close} className="btn primary">
+          {t.dashboard}
+        </Link>
+      );
     return (
       <nav aria-label={account ? t.login : t.menu} className="nav-links">
         {(Object.keys(links) as (keyof typeof links)[])

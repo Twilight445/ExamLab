@@ -8,6 +8,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "playwright test",
+    "test:unit": "node --test unit/*.test.mjs",
     "format": "prettier --write src tests *.mjs *.json playwright.config.ts"
   },
   "dependencies": {

@@ -2,15 +2,16 @@
 
 Odisha ExamLab is a planned English and Odia exam preparation platform for
 Odisha government job aspirants. This repository contains the engineering
-rules, plans and the web foundation. No database or product flows are connected.
+rules, plans and the web foundation. Supabase powers student accounts and access control.
 
 ## Getting started
 
 Use Node.js 24 and pnpm 11.25.0. From the repository root run
 `pnpm install --frozen-lockfile` then `pnpm --filter web dev`.
 Visit the homepage on port 3000. Open `/design-system` directly in development.
-Browse `/exams` or inspect the student shell at `/dashboard`.
-No environment values or external accounts are required.
+Browse `/exams` without configuration. For student accounts, follow the
+[local Auth setup](supabase/README.md#student-accounts) and visit
+http://127.0.0.1:3000/register. The dashboard is a protected shell.
 See [verification commands](docs/TESTING.md) and [component conventions](docs/DESIGN_SYSTEM.md).
 
 Use UTF-8, LF, two spaces and a final newline as specified in .editorconfig.

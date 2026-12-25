@@ -32,8 +32,7 @@ in future versioned content records, separate from these interface strings.
 
 Reuse BrandMark, Preferences and the Radix Sheet navigation drawer.
 Public links live in components/layout/navigation. Student items and the
-compact label mapping live in components/layout/student. Only Dashboard is
-a student destination. Planned items have no href. Profile opens a menu.
+compact label mapping live in components/layout/student. Dashboard and Settings are student destinations. Planned items have no href. Profile opens a menu.
 Below 1024px, use the mobile drawer and student bottom bar with safe-area padding.
 
 Use ExamGrid and ExamCard for catalog displays, with an explicit status label.
@@ -41,3 +40,12 @@ The hero uses an original inline illustration. Keep page-specific tokens in
 styles/shell.css. Add English and Odia pairs in config/copy.ts and catalog
 names in features/exams/catalog.ts. Keep the existing gallery messages intact.
 Odia interface copy is provisional and needs human editorial review.
+
+## Accounts
+
+Guest forms use a single mobile-first card, visible labels, native autocomplete,
+an operable password visibility button and inline live feedback. Settings
+separates preferences from recovery and sign-out. Onboarding shows saved step
+progress and allows zero targets. Keep interface pairs in
+features/account/messages.ts. Preserve the focus indicator in both themes.
+Use an initial for the profile icon. Avatar uploads remain out of scope.

@@ -27,7 +27,7 @@ No frontend role comes from raw user metadata.
 | Caller | Permitted data and operations |
 | --- | --- |
 | Anonymous | Published authorities, families and exams through published ancestors |
-| Authenticated student | Above plus own profile, update name/locale, add/remove own visible target exams, read published prompts and options |
+| Authenticated student | Above plus own profile, update names and locale, select verified targets, read published prompts and options |
 | Support | Student access only |
 | Editor | Editorial reads, practice draft creation and submission |
 | Subject expert | Editorial reads, return for changes or verify |
@@ -85,3 +85,43 @@ history, role grants, RLS, answer isolation and audit integrity. Back up Storage
 objects separately when introduced. Agree recovery objectives and retention
 before launch. Prefer reviewed forward fixes. Never use local reset for
 production recovery.
+
+## Student accounts and sessions
+
+Require explicit infrastructure or repository owner approval before using the
+bootstrap transaction above. Never promote the first registration. Grant and
+revoke roles in private.user_roles and confirm the audit event. All five staff
+roles can access the boolean staff probe. Support gains no student records.
+Check fresh roles for every restricted request and enforce resource-specific
+rules in the database, including assignment checks for translators.
+
+Account writes require JSON and an exact Origin match to APP_ORIGIN. Keep
+reverse proxies from rewriting untrusted origins. Only four fixed student
+paths can be return destinations. Private responses use no-store. HTTPS
+uses Secure cookies. Supabase SSR stores browser-readable cookies so XSS
+can still compromise a session. Render names as text, avoid third-party
+scripts, enforce HTTPS and test a restrictive CSP before launch. Never log
+form bodies, URL fragments, cookies, tokens or raw Auth errors.
+
+Email templates use SiteURL and TokenHash. A GET cannot consume a link.
+Verification and recovery use separate provider OTP types, explicit POST
+and a temporary in-memory client independent of any browser identity.
+Confirmation requires a subsequent sign-in. Recovery verifies before updating
+the password and explicitly requests global sign-out. An update failure may
+consume the link. Request another link in that case. Normal logout revokes
+only the current session. Other tabs reload via storage events. An issued
+JWT can remain valid to direct Data API callers until expiry (local default
+one hour), even after refresh access ends. Staff checks read current grants.
+
+### Public launch gates
+
+- Obtain reviewed Terms and Privacy Policy, define acknowledgment and retention,
+  implement and test account deletion, export and privacy requests. No legal
+  acceptance is collected today.
+- Require MFA for staff before granting production access. MFA is pending.
+- Validate SMTP delivery, domain authentication, redacted provider logs,
+  incident response, rate limits and abuse monitoring. Local Auth limits
+  repeated email requests to one per minute per destination. UI cooldowns
+  are advisory. Generic messages reduce enumeration but timing can differ.
+  Add trusted edge throttles per IP and account before launch. Server traffic
+  can share one provider IP. Evaluate CAPTCHA if abuse warrants it.

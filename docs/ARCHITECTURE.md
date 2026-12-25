@@ -42,12 +42,9 @@ business rules outside presentation. Centralize site metadata in config/site.ts.
 
 The root layout provides fonts, theme, skip navigation and document language.
 The public group serves /, /about, /contact, /exams and /exams/[slug].
-The auth group shares the public header and footer for /login and /register.
-Account and contact pages are informational placeholders. /dashboard uses the
-student group and contains a shell preview without student records. It is
-publicly reachable. Its noindex setting provides no access control. Require
-authorization before adding student data. Reserve a separate layout without
-sidebar or bottom navigation for future formal attempts.
+The auth group shares the public header and footer. The contact page remains
+informational. Student pages verify the user independently of layout rendering.
+Reserve a separate layout without sidebar or bottom navigation for future formal attempts.
 
 The local features/exams catalog exposes listExams and getExamBySlug. Replace
 these reads at the data boundary when a repository is approved. OSSSC groups
@@ -56,15 +53,14 @@ q and authority URL parameters and local filtering. Unknown slugs return 404.
 
 The locale cookie selects en-IN (default) or or-IN for server-rendered content
 and metadata. Changing it reloads the current URL. Cookie reads make these
-pages request-rendered. Only UI preferences are persisted.
+pages request-rendered. Saving account preferences also updates this cookie.
 
 ## Phase 1.3 data boundary
 
 Use the browser factory only for RLS-scoped public or user operations. The
 server factory is request-scoped and marked server-only. Read-only render
 contexts cannot persist rotated cookies. A writable Route Handler must pass
-its outgoing response for private cache headers. Add the validated session
-refresh boundary before introducing live authentication. Never share a user
+its outgoing headers for private caching controls. Proxy handles session refresh. Never share a user
 client across requests.
 
 The optional server repository in features/exams/repository.ts maps published
@@ -74,3 +70,23 @@ Only approved non-development families are queried. The UI still imports
 the static catalog. Before switching, verify non-seed coverage, translations,
 availability, API connectivity and failure states. Await repository calls in
 server routes before passing data to existing presentation components.
+
+## Phase 1.4 accounts
+
+```mermaid
+flowchart TD
+  Register --> SupabaseAuth --> Mailpit
+  Mailpit --> Confirm[Confirm email by POST] --> Login
+  Login --> Session[SSR cookies] --> Guard[Verified user]
+  Guard --> Onboarding --> Dashboard
+  Guard --> Profile
+  Guard --> Settings
+  Guard --> Roles[Live role lookup] --> StaffCheck
+  Recovery --> Link[Recovery email] --> Reset[Isolated OTP and password update] --> Login
+```
+
+The public catalog remains static. The target adapter queries individual
+verified exams. Guest pages redirect signed-in users except for token flows.
+The browser handles input and tab signals. Next Proxy refreshes SSR cookies
+with getClaims. Pages and mutations verify identity with getUser. The
+dashboard remains a shell. No admin UI or social providers are included.

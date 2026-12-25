@@ -30,7 +30,7 @@ select is((select count(*) from question_versions),1::bigint,'published version 
 select is((select count(*) from question_translations),2::bigint,'draft translations hidden');
 select is((select count(*) from option_translations),4::bigint,'published options');
 select throws_ok('delete from question_options','42501',null,'no content edits');
-insert into user_target_exams(user_id,exam_id) select auth.uid(),id from exams;
+select throws_ok($$insert into user_target_exams(user_id,exam_id) select auth.uid(),id from exams$$,'42501',null,'unverified target denied');
 select throws_ok($$insert into user_target_exams(user_id,exam_id) select '80000000-0000-4000-8000-000000000002',id from exams$$,'42501',null,'no cross-user target');
 select throws_ok($$insert into user_target_exams(user_id,exam_id) values(auth.uid(),'20000000-0000-4000-8000-000000000002')$$,'42501',null,'no draft target');
 set local request.jwt.claims='{"sub":"80000000-0000-4000-8000-000000000002","role":"authenticated"}';

@@ -1,3 +1,5 @@
+import { currentUser } from "@/features/account/access";
+import { SessionSync } from "@/features/account/session";
 import Link from "next/link";
 import { language } from "@/config/locale";
 import { listExams } from "@/features/exams/catalog";
@@ -8,9 +10,11 @@ export default async function PublicLayout({
   children: React.ReactNode;
 }) {
   const { t, locale } = await language();
+  const signedIn = Boolean(await currentUser());
   return (
     <>
-      <PublicHeader locale={locale} />
+      <SessionSync signedIn={signedIn} />
+      <PublicHeader locale={locale} signedIn={signedIn} />
       {children}
       <footer className="surface border-t py-10 text-sm">
         <div className="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">

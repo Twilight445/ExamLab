@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   PanelLeft,
   LayoutDashboard,
@@ -41,6 +41,7 @@ function NavigationItems({
   mobile?: boolean;
   close?: () => void;
 }) {
+  const path = usePathname();
   return (
     (mobile ? Object.keys(compact) : Object.keys(studentItems)) as Item[]
   ).map((key) => {
@@ -52,12 +53,12 @@ function NavigationItems({
         <span>{label}</span>
       </>
     );
-    return key === "dashboard" ? (
+    return key === "dashboard" || key === "settings" ? (
       <Link
         key={key}
-        href="/dashboard"
+        href={"/" + key}
         onClick={close}
-        aria-current="page"
+        aria-current={path === "/" + key ? "page" : undefined}
         title={label}
       >
         {content}
@@ -82,7 +83,8 @@ function Profile({ t, compact = false }: { t: Copy; compact?: boolean }) {
       }
       items={[
         { label: t.home, onSelect: () => router.push(links.home) },
-        { label: t.login, onSelect: () => router.push(links.login) },
+        { label: t.profile, onSelect: () => router.push("/profile") },
+        { label: t.settings, onSelect: () => router.push("/settings") },
       ]}
     />
   );

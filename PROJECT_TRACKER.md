@@ -2,9 +2,16 @@
 
 ## Current milestone
 
-Task 04 — Phase 1.3 backend and database foundation, complete locally.
+Task 05 — Phase 1.4 student accounts, verified locally. Public launch is blocked.
 
 ## Completed tasks
+
+Task 05 delivered Supabase email verification, sign-in, recovery, local
+sign-out, profile preferences, resumable onboarding and role checks.
+The account migration and type generation passed. Verified 87 pgTAP assertions,
+anonymous API checks, four unit tests, 14 Chromium tests including Mailpit,
+lint, type checking, formatting and production build. Verified production
+fail-closed behavior with APP_ORIGIN unset.
 
 Task 04 verified a disposable Supabase reset, five migrations, deterministic
 seed, 26 RLS-enabled tables, 67 pgTAP assertions, anonymous REST checks and
@@ -25,7 +32,7 @@ links, ignore rules, blank environment placeholders and Git changes.
 
 ## Pending tasks
 
-Authentication, contact channels, legal documents,
+Contact channels, reviewed legal documents,
 student features and practice resources are pending. Verify exam-specific facts
 before expanding the catalog. See [MVP requirements](docs/PRD.md).
 
@@ -37,10 +44,11 @@ for the approved stack and [architecture](docs/ARCHITECTURE.md) for planned boun
 ## Known issues
 
 Docker VFS required a locally consolidated image in this workspace. The
-default registry was blocked. Full-stack Auth, Storage and Vector health
-checks failed in the proxy environment. The tested reduced stack excludes
-these services and omits the publishable key. See [local setup](supabase/README.md).
-Verify a full Auth-capable environment before Phase 1.4 integration.
+default registry was blocked. Local GoTrue required a container-specific
+proxy exception for the Kong template hostname and a loopback health probe
+without the proxy. The running Auth and Mailpit stack passed live tests.
+See [setup](supabase/README.md#student-accounts) before restarting. Seed data
+has no verified targets. The optional picker intentionally starts empty.
 
 ESLint 9 is deprecated but required for current plugin compatibility.
 Chromium checks do not establish WCAG conformance or translation quality.
@@ -52,16 +60,15 @@ Revisit lint tooling when the preset supports ESLint 10.
 
 ## Security risks
 
-The dashboard preview is public and must contain no student data.
-The local schema enforces RLS, grants and key isolation. Session validation,
-private media policies, live authorization flows and upload controls remain
-pending. Never load real student records into the public shell.
+Reviewed Terms and Privacy Policy, staff MFA, deletion and export workflows,
+production SMTP, abuse controls and private media policies remain pending.
+See [security](docs/SECURITY.md) for session limits and launch requirements.
 
 ## Estimated and actual costs
 
-Tasks 01 through 04 combined incremental service spend estimated at ₹0 and actual ₹0.
+Tasks 01 through 05 combined incremental service spend estimated at ₹0 and actual ₹0.
 Existing infrastructure and labor are excluded. Future hosting costs are unestimated.
 
 ## Next recommended action
 
-Confirm scope and assign Phase 1.4 separately using the [roadmap](docs/ROADMAP.md).
+Confirm scope and assign Phase 1.5 separately using the [roadmap](docs/ROADMAP.md).

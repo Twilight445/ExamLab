@@ -1,3 +1,4 @@
+import { SessionSync } from "@/features/account/session";
 import { language } from "@/config/locale";
 import { StudentShell } from "@/components/layout/student";
 export default async function Layout({
@@ -6,5 +7,10 @@ export default async function Layout({
   children: React.ReactNode;
 }) {
   const { locale } = await language();
-  return <StudentShell locale={locale}>{children}</StudentShell>;
+  return (
+    <StudentShell locale={locale}>
+      <SessionSync signedIn />
+      {children}
+    </StudentShell>
+  );
 }

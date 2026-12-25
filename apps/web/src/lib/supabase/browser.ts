@@ -5,5 +5,8 @@ import type { Database } from "./database.types";
 
 export function browserClient() {
   const { url, key } = publicSettings();
-  return createBrowserClient<Database>(url, key);
+  return createBrowserClient<Database>(url, key, {
+    cookieOptions: { secure: location.protocol === "https:" },
+    auth: { detectSessionInUrl: false, autoRefreshToken: false },
+  });
 }

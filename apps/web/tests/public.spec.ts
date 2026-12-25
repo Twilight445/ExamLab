@@ -8,7 +8,7 @@ async function fits(page: Page) {
   ).toBe(0);
 }
 for (const width of [360, 390, 768, 1024, 1440]) {
-  test("Public and student layouts " + width, async ({ page }, info) => {
+  test("Public and guest layouts " + width, async ({ page }, info) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => {
@@ -63,23 +63,8 @@ for (const width of [360, 390, 768, 1024, 1440]) {
       caret: "initial",
       path: info.outputPath("shell.png"),
     });
-    if (width >= 1024) {
-      const collapse = page.getByRole("button", { name: "ପାର୍ଶ୍ୱ ମେନୁ" });
-      await collapse.click();
-      await expect(collapse).toHaveAttribute("aria-expanded", "false");
-      await collapse.click();
-      await expect(page.locator("aside a[aria-current]")).toBeVisible();
-    } else {
-      await expect(page.locator(".bottom-nav a[aria-current]")).toBeVisible();
-      await page.getByRole("button", { name: "ମେନୁ" }).click();
-      await expect(
-        page.getByRole("dialog").getByText("ସଞ୍ଚିତ ପ୍ରଶ୍ନ"),
-      ).toBeVisible();
-      await page.keyboard.press("Escape");
-    }
-    await page.getByRole("button", { name: "ପ୍ରୋଫାଇଲ୍" }).last().click();
-    await page.getByRole("menuitem", { name: "ସାଇନ୍ ଇନ୍" }).click();
-    await expect(page).toHaveURL(/\/login$/);
+    await expect(page).toHaveURL(/login\?next=\/dashboard$/);
+    await expect(page.locator("main h1")).toBeVisible();
     expect(errors).toEqual([]);
   });
 }
@@ -138,7 +123,7 @@ test("All public link destinations and missing exam", async ({
   await expect(page.getByText("Page not found")).toBeVisible();
 });
 
-test("Keyboard, account placeholders and language retention", async ({
+test("Keyboard, account navigation and language retention", async ({
   page,
 }) => {
   await page.goto("/");
@@ -149,8 +134,8 @@ test("Keyboard, account placeholders and language retention", async ({
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#main$/);
   await page.getByRole("link", { name: "Register", exact: true }).click();
-  await expect(page.getByText(/Account access is not available/)).toBeVisible();
-  await page.getByRole("link", { name: "Explore exams", exact: true }).click();
+  await expect(page.locator("main h1")).toHaveText("Create your account");
+  await page.getByRole("link", { name: "Exams", exact: true }).click();
   await page.getByRole("searchbox").fill("CGL");
   await expect(page).toHaveURL(/q=CGL/);
   await page.getByRole("combobox").selectOption("or-IN");
@@ -161,7 +146,7 @@ test("Keyboard, account placeholders and language retention", async ({
   await page.getByRole("link", { name: "Content integrity" }).click();
   await expect(page.locator("#integrity")).toBeVisible();
   await page.goto("/dashboard");
-  await page.getByRole("button", { name: "Profile" }).click();
-  await page.getByRole("menuitem", { name: "Home" }).click();
+  await expect(page).toHaveURL(/login\?next=\/dashboard$/);
+  await page.getByRole("link", { name: "Home", exact: true }).click();
   await expect(page).toHaveURL("/");
 });

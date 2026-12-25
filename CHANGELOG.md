@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added student email verification, sign-in, recovery, protected pages,
+  profile and target preferences, resumable onboarding and live staff checks.
+- Added local Mailpit templates, account migration and security regression tests.
+
 - Added a local Supabase database, versioned exam rules, taxonomy, Auth-linked
   profiles, protected question revisions and editorial audit trails.
 - Added pgTAP and anonymous Data API checks, generated public TypeScript

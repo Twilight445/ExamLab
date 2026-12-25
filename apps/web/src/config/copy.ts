@@ -51,10 +51,6 @@ const pairs = {
     "Support contact details are not available yet.",
     "ସହାୟତା ପାଇଁ ଯୋଗାଯୋଗ ସୂଚନା ଏବେ ଉପଲବ୍ଧ ନାହିଁ।",
   ],
-  authText: [
-    "Account access is not available yet. You can explore exams without an account.",
-    "ଆକାଉଣ୍ଟ ସୁବିଧା ଏବେ ଉପଲବ୍ଧ ନାହିଁ। ବିନା ଆକାଉଣ୍ଟରେ ପରୀକ୍ଷା ଖୋଜିପାରିବେ।",
-  ],
   search: ["Search by exam name", "ନାମ ଅନୁସାରେ ଖୋଜନ୍ତୁ"],
   authority: ["Conducting organization", "ପରୀକ୍ଷା ପରିଚାଳନା ସଂସ୍ଥା"],
   all: ["All", "ସବୁ"],
@@ -68,8 +64,8 @@ const pairs = {
   missing: ["Page not found", "ପୃଷ୍ଠା ମିଳିଲା ନାହିଁ"],
   dashboard: ["Dashboard", "ଡ୍ୟାସବୋର୍ଡ"],
   preview: [
-    "Layout preview only. Student accounts and activity are unavailable.",
-    "କେବଳ ନମୁନା। ଛାତ୍ର ଆକାଉଣ୍ଟ ଓ କାର୍ଯ୍ୟକଳାପ ଉପଲବ୍ଧ ନାହିଁ।",
+    "Your practice activity will appear here when tests are available.",
+    "ପରୀକ୍ଷା ଉପଲବ୍ଧ ହେଲେ ଅଭ୍ୟାସ ବିବରଣୀ ଏଠାରେ ଦେଖିବେ।",
   ],
   mine: ["My exams", "ମୋ ପରୀକ୍ଷା"],
   series: ["Test series", "ଟେଷ୍ଟ ସିରିଜ୍"],

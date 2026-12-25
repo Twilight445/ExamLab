@@ -35,3 +35,13 @@ Keep ESLint 9 until Next's React, import and accessibility plugins support 10.
   verified. Generate types from public only. No privileged web client.
 - Start database-related services only. No live login, Storage workflow,
   production service, assessment or attempt implementation in this phase.
+
+## Task 05 · student identity
+
+Use Supabase Auth and the existing SSR SDK with a request-scoped client.
+Use same-origin route handlers for browser writes, server-verified users for
+authorization and caller-scoped SQL for fresh roles. Keep OTP hashes in
+fragments to avoid server URL logs and require explicit confirmation so mail
+scanners cannot consume links by prefetching. A reload after fragment removal
+requires reopening the email. No OAuth, phone OTP or WhatsApp integration.
+These remain optional future work. No additional runtime packages.

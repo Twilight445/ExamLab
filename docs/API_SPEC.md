@@ -1,6 +1,6 @@
 # API planning
 
-These proposed operations describe behavior only. No routes or contracts are live.
+These proposed operations describe behavior only. See implemented surfaces below.
 Prefer shared typed request and response schemas with server-side validation.
 
 | Operation | Required behavior |
@@ -19,7 +19,7 @@ code and safe message. Never serialize database records or internal exceptions d
 
 ## Phase 1.3 implemented database surface
 
-There are no new Next.js endpoints. The local Supabase Data API exposes
+The local Supabase Data API exposes
 public schema objects subject to grants and RLS. Anonymous catalog clients
 can select published exam_authorities, exam_families and exams. Authenticated
 users can read their profile, update display_name and locale, manage their
@@ -40,3 +40,28 @@ A forbidden operation produces SQLSTATE 42501. Handle database errors at the
 server boundary with safe messages. Do not return raw SQL errors or payloads.
 The optional exam repository distinguishes a missing slug (undefined) from
 an unavailable query (error). It is not enabled on the public routes.
+
+## Phase 1.4 Next.js routes
+
+Guest pages include /register, /login, /verify-email and /forgot-password.
+The /auth/confirm and /reset-password pages read a fragment into memory,
+clear it and require explicit submission. Private pages include /profile,
+/settings, /onboarding and /dashboard.
+
+POST JSON to /api/account/{operation} with the exact configured Origin.
+Responses contain a localized message key and optional fixed internal next
+path. Expect 400 for validation, 401 for failed login or expired identity,
+403 for invalid origin or media type and 503 for unavailable services.
+
+| Operation | Accepted input |
+| --- | --- |
+| register, login | email, password, registration name or login next |
+| forgot, resend | email |
+| confirm, reset | token hash in token, plus new password for reset |
+| basic, targets, finish | display and locale, target UUID array, or completion respectively. Optional next |
+| settings | name, display, locale, targets |
+| recover, logout | Current session only, empty object |
+
+GET /api/staff/access returns only allowed. Anonymous callers receive 401,
+students 403 and current staff 200. Role lookup failure returns 503.
+No application endpoint assigns roles.
