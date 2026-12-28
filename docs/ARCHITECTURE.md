@@ -108,3 +108,11 @@ lose eligibility are omitted. Missing records and failed reads are distinct.
 Only the individual control needs client state. A successful write refreshes
 the server view. Settings and onboarding retain their bulk save workflow.
 There are no test, attempt, ranking or recommendation data sources.
+
+## Fixed practice mock
+
+The authenticated /mock page runs outside the student navigation layout.
+Server-only paper.ts sends prompts and options to the client. The same-origin
+API returns review explanations only after the private database attempt
+closes. A dashboard link works without an exam selection. This independent
+practice paper has no association with verified exam configurations.

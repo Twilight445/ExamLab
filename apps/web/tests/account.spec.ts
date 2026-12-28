@@ -58,6 +58,7 @@ test("same-origin, guest boundaries and invalid requests", async ({
     "profile",
     "settings",
     "onboarding",
+    "mock",
     "dashboard",
     "dashboard/exams",
     "dashboard/discover",
@@ -187,6 +188,23 @@ test("Mailpit signup, profile, permissions, logout and recovery", async ({
   await expect(page).toHaveURL(/dashboard$/);
   expect(await access()).toBe(403);
   await expect(page.locator("main h1")).toHaveText("Welcome, Reader");
+  await page.goto("/mock");
+  const clickMock = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await clickMock("Start mock");
+  await page.getByLabel("Mahanadi").check();
+  await clickMock("Flag for review");
+  await expect(page.getByText("Remove flag")).toBeVisible();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Mahanadi")).toBeChecked();
+  await clickMock("Submit mock");
+  await clickMock("Confirm submission");
+  await expect(page.getByText("Score 1/20")).toBeVisible();
+  await expect(page.getByText("Correct answer: Mahanadi")).toBeVisible();
+  await clickMock("Retake mock");
+  await expect(page.getByLabel("Mahanadi")).not.toBeChecked();
+  await page.goto("/dashboard");
   await page.getByRole("link", { name: "Manage exams" }).click();
   await expect(page).toHaveURL(origin + "/dashboard/exams");
   await expect(page.getByText(/No verified exams/)).toBeVisible();

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — practice mock
+
+Added a timed practice paper, saved attempts, scoring and review. Deferred bulk imports.
+
 ## Unreleased
 
 - Documented protected staging and added a read-only migration and grants

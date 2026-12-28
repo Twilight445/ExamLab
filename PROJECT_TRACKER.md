@@ -2,6 +2,8 @@
 
 ## Current milestone
 
+Priority — One end-to-end practice mock for internal testing. Bulk imports deferred beyond MVP. Human review, staging migration and hosted account checks remain pending.
+
 Task 07 — Stabilize protected staging and verify Phase 1.5. In progress.
 The handover reports a direct upload of Task 06 and six hosted migrations.
 Anonymous preview requests redirect to Vercel SSO. Hosted management access,

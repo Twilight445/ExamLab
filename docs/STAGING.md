@@ -100,3 +100,6 @@ Confirm sender domain authentication and provider delivery limits.
    Vercel plan suitable for commercial use, reviewed legal documents,
    staff MFA, privacy workflows, abuse controls, verified content, recovery
    procedures and explicit owner approval.
+
+The local practice mock requires migration 20261225000700 after reconciling
+the six hosted versions. Keep the paper internal pending human review.

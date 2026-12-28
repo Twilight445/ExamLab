@@ -1,5 +1,6 @@
 export const destinations = [
   "/dashboard",
+  "/mock",
   "/dashboard/exams",
   "/dashboard/discover",
   "/profile",

@@ -91,3 +91,11 @@ on success, including an already satisfied request. Errors return ok=false.
 | 403 | Origin, media type or database permission rejected |
 | 404 | Exam unavailable to this caller |
 | 503 | Configuration, lookup or persistence failure |
+
+## Practice mock
+
+Signed-in same-origin JSON POST /api/mock accepts op read (latest or {}),
+start (create or resume), save (id, item 0–19, choice 0–3 or null, flagged
+boolean) or submit (id). Responses contain owner state and seconds remaining.
+Only finalized attempts include result.score and result.review. The UI
+shows the latest attempt. A retake starts with blank responses.

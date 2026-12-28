@@ -7,7 +7,8 @@ The following sequence is proposed. Each phase needs its own assignment.
    and Tailwind. Establish a lockfile and verify development and production builds.
 2. Establish Supabase migrations, RLS tests, authentication and role boundaries.
 3. Build the landing page, exam profiles and student dashboard.
-4. Deliver the question bank, admin question editor, bulk imports and review flow.
+4. Validate one complete mixed practice mock first. Defer bulk imports beyond MVP.
+   Follow with the question bank, admin question editor and review flow.
 5. Implement the mock examination engine, sectional tests and basic performance
    analytics. Verify security, accessibility and attempt recovery before launch.
 

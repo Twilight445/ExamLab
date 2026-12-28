@@ -30,6 +30,9 @@ export default async function Dashboard() {
         description={t.overview}
       />
       {(!profile || !exams) && <LoadIssue locale={locale} path="/dashboard" />}
+      <Link href="/mock" className="btn primary">
+        {t.series} · 20 MCQs <ArrowRight size={18} />
+      </Link>
       <section className="space-y-4">
         <div className="row justify-between">
           <h2>{t.mine}</h2>

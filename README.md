@@ -43,3 +43,11 @@ Use Docker and the pinned local Supabase CLI. From the repository root run
 [database workflow](supabase/README.md) for migrations, reset, type generation,
 public settings and shutdown. The web catalog remains static. No hosted
 service or credentials are needed to run the frontend.
+
+## Practice mock (internal review)
+
+After local Supabase setup run `pnpm db:migrate`, then sign in and choose
+**Practice mock** on the dashboard or open `/mock`. No target exam required.
+The English paper has 20 AI-generated questions in 20 minutes, with one
+point per correct response and zero otherwise. This is unofficial practice.
+Require human review before publication. Bulk imports are deferred.

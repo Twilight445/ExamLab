@@ -134,3 +134,15 @@ a non-development family and an individual exam with a verified pattern.
 A restrictive insert policy enforces the same check on direct inserts.
 Duplicate IDs collapse to one selection. Profile edits and target changes
 emit audit events without names or email. my_roles returns only caller roles.
+
+## Fixed practice paper
+
+Migration 00700 adds private.practice_attempts linked to profiles with
+cascade deletion. One open attempt per student. The authenticated-only
+practice_mock function locks the owner's row, accepts zero-based answers
+and flags, and finalizes on submission or first access after 20 minutes.
+No background job is required. JSON maps suit this bounded paper.
+Preserve mixed-v1 ordering, answers and explanations in server-only paper.ts
+because review scores are derived at read time. Version changes require a
+new identifier and dispatch by paper before introducing another paper.
+General test composition and attempt analytics remain future work.

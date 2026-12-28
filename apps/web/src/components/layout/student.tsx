@@ -31,6 +31,7 @@ type Item = keyof typeof studentItems;
 const paths: Partial<Record<Item, string>> = {
   dashboard: "/dashboard",
   mine: "/dashboard/exams",
+  series: "/mock",
   explore: "/dashboard/discover",
   settings: "/settings",
 };

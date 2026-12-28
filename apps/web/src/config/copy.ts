@@ -106,7 +106,7 @@ const pairs = {
   retry: ["Try again", "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"],
   loadingStudent: ["Loading your exams…", "ଆପଣଙ୍କ ପରୀକ୍ଷା ଲୋଡ୍ ହେଉଛି…"],
   mine: ["My exams", "ମୋ ପରୀକ୍ଷା"],
-  series: ["Test series", "ଟେଷ୍ଟ ସିରିଜ୍"],
+  series: ["Practice mock", "ଅଭ୍ୟାସ ପରୀକ୍ଷା"],
   saved: ["Saved questions", "ସଞ୍ଚିତ ପ୍ରଶ୍ନ"],
   settings: ["Settings", "ସେଟିଂସ୍"],
   tests: ["Tests", "ଟେଷ୍ଟ"],

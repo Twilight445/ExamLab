@@ -109,3 +109,8 @@ removal were exercised directly under PostgreSQL authenticated grants in
 a rolled-back transaction. A populated browser journey, successful target
 POST, hosted Auth and staging regressions remain open. Never run the local
 suite against a hosted database. See [staging acceptance](STAGING.md).
+
+For the fixed mock run `pnpm db:test` and, with disposable local Auth and
+Mailpit running, `LOCAL_AUTH_TESTS=1 pnpm --filter web test`. The account
+scenario exercises saved responses, reload, submission, score and retake.
+Database tests cover expiry, ownership and finality.

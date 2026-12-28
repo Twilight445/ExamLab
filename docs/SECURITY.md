@@ -140,3 +140,11 @@ record mutations. There is no privileged client or new schema grant.
 Keep profile records server-side. Only render the optional display name and
 eligible exam information. Never share personalized responses between users.
 The static family catalog conveys no access rights.
+
+### Internal practice mock
+
+The private table denies direct client reads and writes. The definer RPC
+checks auth.uid() ownership even on direct calls and enforces database time.
+The server grades finalized responses only. Anyone with repository access
+can see the fixed key, and retakes follow full review. Never reuse this paper
+for secure assessments. Rate limits and retention review precede public use.
