@@ -76,3 +76,39 @@ export async function targetExams(
     selected: ids.has(option.id),
   }));
 }
+
+// Resolve actual database slugs by UUID. Family names are localized display text.
+export async function studentExams(
+  db: Awaited<ReturnType<typeof serverClient>>,
+) {
+  const targets = await targetExams(db);
+  if (!targets?.length) return targets === null ? null : [];
+  const { data, error } = await db
+    .from("exams")
+    .select(
+      "id,slug,exam_families!inner(slug,authority,exam_authorities!inner(name))",
+    )
+    .in(
+      "id",
+      targets.map((target) => target.id),
+    );
+  if (error) return null;
+  const rows = new Map(data.map((row) => [row.id, row]));
+  return targets.flatMap((target) => {
+    const row = rows.get(target.id);
+    if (!row) return [];
+    const family = row.exam_families;
+    return [
+      {
+        ...target,
+        slug: row.slug,
+        familySlug: family.slug,
+        authority: family.authority,
+        organization: family.exam_authorities.name,
+      },
+    ];
+  });
+}
+export type StudentExam = NonNullable<
+  Awaited<ReturnType<typeof studentExams>>
+>[number];

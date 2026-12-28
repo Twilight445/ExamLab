@@ -40,6 +40,17 @@ insert into private.user_roles(user_id,role_name) values(auth.uid(),'editor');
 set local role authenticated;
 select ok('editor' in (select my_roles()),'grant visible');
 select is((select count(*) from available_targets()),1::bigint,'verified individual target');
+-- Mirror the single-target route under ordinary authenticated grants.
+insert into user_target_exams(user_id,exam_id) select auth.uid(),id from available_targets();
+select is((select count(*) from user_target_exams),1::bigint,'student can add verified target');
+select throws_ok($$insert into user_target_exams(user_id,exam_id) select auth.uid(),id from available_targets()$$,'23505',null,'duplicate insert rejected');
+set local request.jwt.claims='{"sub":"81000000-0000-4000-8000-000000000002"}';
+select is((select count(*) from user_target_exams),0::bigint,'another student cannot see selection');
+delete from user_target_exams where exam_id in (select id from available_targets());
+set local request.jwt.claims='{"sub":"81000000-0000-4000-8000-000000000001"}';
+select is((select count(*) from user_target_exams),1::bigint,'another student cannot remove selection');
+delete from user_target_exams where user_id=auth.uid() and exam_id in (select id from available_targets());
+select is((select count(*) from user_target_exams),0::bigint,'owner can remove last selection');
 select save_account('targets',p_targets=>array(select id from available_targets())||array(select id from available_targets()));
 select is((select count(*) from user_target_exams),1::bigint,'deduplicated');
 select save_account('finish');

@@ -65,3 +65,29 @@ path. Expect 400 for validation, 401 for failed login or expired identity,
 GET /api/staff/access returns only allowed. Anonymous callers receive 401,
 students 403 and current staff 200. Role lookup failure returns 503.
 No application endpoint assigns roles.
+
+## Phase 1.5 authenticated student routes
+
+| Path | Purpose |
+| --- | --- |
+| /dashboard | Greeting, selected targets and preparation links |
+| /dashboard/exams | My Exams and eligible choices |
+| /dashboard/discover | Provisional catalog within the student shell |
+| /dashboard/exams/[slug] | Family overview and verified individual choices |
+| /dashboard/exams/[slug]/[examSlug] | Eligible exam in that family, including selection state |
+
+Unknown and inaccessible profiles share the not-found page. Catalog entries
+alone are never selectable. A family can have zero eligible exams.
+
+POST /api/student/targets with application/json, the configured Origin and
+`{ "examId": "<uuid>", "selected": true }`. Set selected to false to remove.
+Both operations accept only currently eligible exams and return `{ "ok": true }`
+on success, including an already satisfied request. Errors return ok=false.
+
+| Status | Meaning |
+| --- | --- |
+| 400 | Invalid UUID, JSON or selection flag |
+| 401 | Missing or expired session |
+| 403 | Origin, media type or database permission rejected |
+| 404 | Exam unavailable to this caller |
+| 503 | Configuration, lookup or persistence failure |

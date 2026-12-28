@@ -28,6 +28,9 @@ export function AccountForm({
     [seconds, setSeconds] = useState(0);
   const token = useRef(""),
     busy = useRef(false);
+  // The server-rendered form has no native POST endpoint. Wait for the
+  // submit handler and any callback fragment before enabling submission.
+  const [ready, setReady] = useState(false);
   const callback = op === "confirm" || op === "reset";
   useEffect(() => {
     if (callback && !token.current) {
@@ -36,6 +39,7 @@ export function AccountForm({
       history.replaceState(history.state, "", location.pathname);
       if (!token.current) queueMicrotask(() => setFeedback("badLink"));
     }
+    queueMicrotask(() => setReady(true));
   }, [callback]);
   useEffect(() => {
     if (seconds > 0) {
@@ -188,7 +192,7 @@ export function AccountForm({
         type="submit"
         variant={op === "logout" || op === "recover" ? "outline" : "primary"}
         className="w-full"
-        disabled={pending || seconds > 0}
+        disabled={!ready || pending || seconds > 0}
       >
         {pending ? m.working : m[op]}
         {seconds > 0 && " (" + seconds + ")"}

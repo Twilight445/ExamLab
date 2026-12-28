@@ -2,7 +2,22 @@
 
 ## Current milestone
 
-Task 05 — Phase 1.4 student accounts, verified locally. Public launch is blocked.
+Task 07 — Stabilize protected staging and verify Phase 1.5. In progress.
+The handover reports a direct upload of Task 06 and six hosted migrations.
+Anonymous preview requests redirect to Vercel SSO. Hosted management access,
+migration version reconciliation, SMTP and end-to-end verification remain
+pending. See the [staging runbook](docs/STAGING.md). Public launch is blocked.
+
+Local verification passed 92 database assertions, anonymous API checks,
+four unit tests, 14 Chromium tests, lint, type checking and production build.
+The populated selection path was exercised at the database layer only.
+The browser still reports a development warning for the unknown exam page.
+
+## Phase 1.5 implementation
+
+Students can browse provisional families, manage eligible individual exams
+and open profiles from their dashboard. No migration or new dependency.
+See [route and data boundaries](docs/ARCHITECTURE.md#phase-15-student-experience).
 
 ## Completed tasks
 
@@ -33,7 +48,7 @@ links, ignore rules, blank environment placeholders and Git changes.
 ## Pending tasks
 
 Contact channels, reviewed legal documents,
-student features and practice resources are pending. Verify exam-specific facts
+hosted dashboard verification and practice resources are pending. Verify exam-specific facts
 before expanding the catalog. See [MVP requirements](docs/PRD.md).
 
 ## Architecture decisions
@@ -66,9 +81,12 @@ See [security](docs/SECURITY.md) for session limits and launch requirements.
 
 ## Estimated and actual costs
 
-Tasks 01 through 05 combined incremental service spend estimated at ₹0 and actual ₹0.
-Existing infrastructure and labor are excluded. Future hosting costs are unestimated.
+Tasks 01 through 06 combined incremental service spend estimated at ₹0 and actual ₹0.
+Task 07 incurred no new service purchases. Existing infrastructure and labor are excluded. Future hosting costs are unestimated.
 
 ## Next recommended action
 
-Confirm scope and assign Phase 1.5 separately using the [roadmap](docs/ROADMAP.md).
+Reconcile staging against the read-only SQL inventory before any migration.
+Complete hosted Auth configuration and manual checks with an approved inbox.
+Verify populated UI with eligible content. Do not enable automatic deployment
+until source and migration history are reconciled and the owner approves.

@@ -54,11 +54,28 @@ test("same-origin, guest boundaries and invalid requests", async ({
   request,
   page,
 }) => {
-  for (const path of ["profile", "settings", "onboarding", "dashboard"]) {
+  for (const path of [
+    "profile",
+    "settings",
+    "onboarding",
+    "dashboard",
+    "dashboard/exams",
+    "dashboard/discover",
+    "dashboard/exams/opsc-aso",
+    "dashboard/exams/osssc-recruitment/demo-a",
+  ]) {
     await page.goto("/" + path);
     await expect(page).toHaveURL(origin + "/login?next=/" + path);
   }
   expect((await request.get("/api/staff/access")).status()).toBe(401);
+  expect(
+    (
+      await request.post("/api/student/targets", {
+        headers: { Origin: origin },
+        data: { examId: crypto.randomUUID(), selected: true },
+      })
+    ).status(),
+  ).toBe(401);
   const post = (op: string, data: object, from = origin) =>
     request.post("/api/account/" + op, { headers: { Origin: from }, data });
   expect((await post("settings", {})).status()).toBe(401);
@@ -102,7 +119,11 @@ test("Mailpit signup, profile, permissions, logout and recovery", async ({
   }
   await page.goto("/register");
   await page.setViewportSize({ width: 360, height: 830 });
-  await page.screenshot({ path: info.outputPath("register.png") });
+  await expect(page.locator("main button[type=submit]")).toBeEnabled();
+  await page.screenshot({
+    caret: "initial",
+    path: info.outputPath("register.png"),
+  });
   await page.locator("#name").fill("Synthetic Student");
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(password);
@@ -165,6 +186,39 @@ test("Mailpit signup, profile, permissions, logout and recovery", async ({
   await submit(page);
   await expect(page).toHaveURL(/dashboard$/);
   expect(await access()).toBe(403);
+  await expect(page.locator("main h1")).toHaveText("Welcome, Reader");
+  await page.getByRole("link", { name: "Manage exams" }).click();
+  await expect(page).toHaveURL(origin + "/dashboard/exams");
+  await expect(page.getByText(/No verified exams/)).toBeVisible();
+  await page
+    .locator("main")
+    .getByRole("link", { name: "Explore exams" })
+    .click();
+  await expect(page.locator("main article")).toHaveCount(4);
+  await page
+    .locator('main a[href="/dashboard/exams/osssc-recruitment"]')
+    .click();
+  await expect(page.locator("main h1")).toHaveText("OSSSC Recruitment");
+  await expect(page.getByText(/Multiple recruitment exams/)).toBeVisible();
+  await expect(page.locator("main button")).toHaveCount(0);
+  await page.goto("/dashboard/exams/osssc-recruitment/demo-a");
+  await expect(page.getByText("Page not found")).toBeVisible();
+  const changeTarget = async (data: object, from = origin) =>
+    (
+      await context.request.post("/api/student/targets", {
+        headers: { Origin: from },
+        data,
+      })
+    ).status();
+  expect(await changeTarget({ examId: "bad", selected: true })).toBe(400);
+  const demo = {
+    examId: "20000000-0000-4000-8000-000000000001",
+    selected: true,
+  };
+  expect(await changeTarget(demo, "https://example.invalid")).toBe(403);
+  expect(await changeTarget(demo)).toBe(404);
+  await page.goto("/dashboard");
+  await expect(page.getByText(/No verified exams/)).toBeVisible();
   const uid = localSql("select id from auth.users where email='" + email + "'");
   expect(uid).toMatch(/^[0-9a-f-]{36}$/);
   try {

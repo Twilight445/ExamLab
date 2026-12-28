@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Documented protected staging and added a read-only migration and grants
+  inventory. Extended local coverage for dashboard access, discovery,
+  unavailable targets and owner-only changes. Defer account form submission
+  until the browser handler is ready. These changes await staging deployment.
+
+- Added the authenticated student dashboard, My Exams, discovery, family
+  and individual exam hubs in English and Odia. Students can add or remove
+  eligible targets individually. No practice activity or scoring is included.
+
 - Added student email verification, sign-in, recovery, protected pages,
   profile and target preferences, resumable onboarding and live staff checks.
 - Added local Mailpit templates, account migration and security regression tests.

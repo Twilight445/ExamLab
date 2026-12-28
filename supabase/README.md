@@ -79,7 +79,12 @@ place privileged credentials there, even temporarily. See
 4. In proxy-managed Docker environments exempt loopback and the internal
    supabase_kong_ExamLab hostname from the container proxy and ensure the
    wget health probe reaches loopback directly. Ensure both HTML files are
-   readable by Kong. Container overrides can be lost when the stack restarts.
+   readable by Kong. If a restored workspace gives these public templates
+   mode 600 and Kong logs permission errors, run
+   `chmod 644 supabase/templates/confirmation.html supabase/templates/recovery.html`
+   and restart **local** GoTrue with `docker restart supabase_auth_ExamLab`.
+   Never change permissions on keys or environment files.
+   Container overrides can be lost when the stack restarts.
 
 Before a hosted rollout set the HTTPS Site URL and matching APP_ORIGIN,
 allowlist only the exact two callback paths on it, install both templates,

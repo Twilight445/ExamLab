@@ -75,8 +75,8 @@ footer nav a,
 footer a:hover,
 .action,
 .landing h1 span,
-.side a,
-.bottom-nav a {
+.side a[aria-current],
+.bottom-nav a[aria-current] {
   color: var(--primary);
 }
 .nav-links a[aria-current]:not(.primary) {
@@ -196,7 +196,7 @@ footer nav a {
   border-radius: 10px;
   font-size: 0.9rem;
 }
-.side a {
+.side a[aria-current] {
   background: var(--wash);
 }
 .side small {
@@ -220,6 +220,8 @@ footer nav a {
   justify-content: center;
   flex-direction: column;
   min-height: 68px;
+  min-width: 0;
+  text-align: center;
   gap: 4px;
   font-size: 0.75rem;
 }
@@ -240,7 +242,7 @@ footer nav a {
 .bottom-nav small {
   font-size: 0.66rem;
 }
-.bottom-nav a {
+.bottom-nav a[aria-current] {
   font-weight: 700;
   box-shadow: inset 0 3px;
 }

@@ -89,3 +89,23 @@ interruptions during onboarding, language changes, cross-tab logout, settings
 return paths, authorization failures and shell navigation. SQL tests exercise
 actual target selection with rollback-only fixtures. No verified targets exist
 in the regular seed. No external mail service is tested.
+
+## Phase 1.5 verification status
+
+Task 07 ran the local suite against the Task 06 workspace. The final local
+checks passed 92 pgTAP assertions, the anonymous API check, four unit tests,
+14 Chromium tests, lint, type checking and production build. No hosted
+identity, privileged role or exam fixtures were created.
+
+Mailpit covered registration, confirmation, login, onboarding, recovery and
+logout. Browser coverage now includes the personalized dashboard, My Exams
+empty state, four discovery cards, OSSSC family, inaccessible child, guest
+redirects and rejected target requests. The guest layout test waits for
+the login redirect before measuring width. The account form waits for its
+client handler before accepting submission.
+
+Successful target insertion, duplicate rejection, cross-user isolation and
+removal were exercised directly under PostgreSQL authenticated grants in
+a rolled-back transaction. A populated browser journey, successful target
+POST, hosted Auth and staging regressions remain open. Never run the local
+suite against a hosted database. See [staging acceptance](STAGING.md).

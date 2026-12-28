@@ -6,6 +6,7 @@ import {
   PanelLeft,
   LayoutDashboard,
   BookOpen,
+  Compass,
   ClipboardList,
   PenLine,
   ChartColumn,
@@ -19,6 +20,7 @@ import { DropdownMenu } from "../ui/interactive";
 const studentItems = {
   dashboard: LayoutDashboard,
   mine: BookOpen,
+  explore: Compass,
   series: ClipboardList,
   practice: PenLine,
   analytics: ChartColumn,
@@ -26,11 +28,17 @@ const studentItems = {
   settings: Settings,
 };
 type Item = keyof typeof studentItems;
+const paths: Partial<Record<Item, string>> = {
+  dashboard: "/dashboard",
+  mine: "/dashboard/exams",
+  explore: "/dashboard/discover",
+  settings: "/settings",
+};
 const compact = {
   dashboard: "home",
-  series: "tests",
-  practice: "practice",
-  analytics: "progress",
+  mine: "mine",
+  explore: "exams",
+  settings: "settings",
 } as const;
 function NavigationItems({
   t,
@@ -53,12 +61,19 @@ function NavigationItems({
         <span>{label}</span>
       </>
     );
-    return key === "dashboard" || key === "settings" ? (
+    const href = paths[key];
+    return href ? (
       <Link
         key={key}
-        href={"/" + key}
+        href={href}
         onClick={close}
-        aria-current={path === "/" + key ? "page" : undefined}
+        aria-current={
+          path === href
+            ? "page"
+            : key === "mine" && path.startsWith(href + "/")
+              ? "location"
+              : undefined
+        }
         title={label}
       >
         {content}

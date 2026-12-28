@@ -96,8 +96,9 @@ Check fresh roles for every restricted request and enforce resource-specific
 rules in the database, including assignment checks for translators.
 
 Account writes require JSON and an exact Origin match to APP_ORIGIN. Keep
-reverse proxies from rewriting untrusted origins. Only four fixed student
-paths can be return destinations. Private responses use no-store. HTTPS
+reverse proxies from rewriting untrusted origins. Return destinations are allowlisted
+student paths or /dashboard/exams followed by one or two lowercase slugs.
+Queries, fragments and external destinations are rejected. Private responses use no-store. HTTPS
 uses Secure cookies. Supabase SSR stores browser-readable cookies so XSS
 can still compromise a session. Render names as text, avoid third-party
 scripts, enforce HTTPS and test a restrictive CSP before launch. Never log
@@ -125,3 +126,17 @@ one hour), even after refresh access ends. Staff checks read current grants.
   are advisory. Generic messages reduce enumeration but timing can differ.
   Add trusted edge throttles per IP and account before launch. Server traffic
   can share one provider IP. Evaluate CAPTCHA if abuse warrants it.
+
+## Student exam preferences
+
+Each dashboard page verifies the session independently. The target handler
+requires a confirmed user and derives the owner from getUser(). Only the
+exam UUID and desired selection are accepted as instructions. The server
+checks available_targets() before writing. RLS independently restricts
+ownership and new selections. Deletion matches both owner and exam.
+The composite primary key prevents duplicates. Existing audit triggers
+record mutations. There is no privileged client or new schema grant.
+
+Keep profile records server-side. Only render the optional display name and
+eligible exam information. Never share personalized responses between users.
+The static family catalog conveys no access rights.

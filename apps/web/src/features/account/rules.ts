@@ -1,11 +1,15 @@
 export const destinations = [
   "/dashboard",
+  "/dashboard/exams",
+  "/dashboard/discover",
   "/profile",
   "/settings",
   "/onboarding",
 ];
 export function destination(value: unknown) {
-  return typeof value === "string" && destinations.includes(value)
+  return typeof value === "string" &&
+    (destinations.includes(value) ||
+      /^\/dashboard\/exams(?:\/[a-z0-9]+(?:-[a-z0-9]+)*){1,2}$/.test(value))
     ? value
     : "/dashboard";
 }

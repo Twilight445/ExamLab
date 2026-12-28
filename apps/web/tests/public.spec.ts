@@ -57,14 +57,14 @@ for (const width of [360, 390, 768, 1024, 1440]) {
       fullPage: true,
     });
     await page.goto("/dashboard");
+    await expect(page).toHaveURL(/login\?next=\/dashboard$/);
+    await expect(page.locator("main h1")).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "or-IN");
     await fits(page);
     await page.screenshot({
       caret: "initial",
       path: info.outputPath("shell.png"),
     });
-    await expect(page).toHaveURL(/login\?next=\/dashboard$/);
-    await expect(page.locator("main h1")).toBeVisible();
     expect(errors).toEqual([]);
   });
 }

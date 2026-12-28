@@ -11,12 +11,23 @@ Use Node.js 24 and pnpm 11.25.0. From the repository root run
 Visit the homepage on port 3000. Open `/design-system` directly in development.
 Browse `/exams` without configuration. For student accounts, follow the
 [local Auth setup](supabase/README.md#student-accounts) and visit
-http://127.0.0.1:3000/register. The dashboard is a protected shell.
+http://127.0.0.1:3000/register. Sign in to open `/dashboard`. Use
+`/dashboard/discover` to browse provisional categories and `/dashboard/exams`
+to manage individual targets. The development seed contains no verified exams.
+Students can browse without selecting one. Practice tools are planned.
 See [verification commands](docs/TESTING.md) and [component conventions](docs/DESIGN_SYSTEM.md).
 
 Use UTF-8, LF, two spaces and a final newline as specified in .editorconfig.
 Read [engineering rules](AGENTS.md) and [current status](PROJECT_TRACKER.md)
 before making changes.
+
+## Protected staging
+
+The [SSO-protected preview](https://odisha-examlab-git-staging-twilight445s-projects.vercel.app)
+is separate from local development. See the [staging runbook](docs/STAGING.md)
+for the existing project IDs, migration reconciliation, email configuration
+and acceptance steps. Hosted authentication verification is pending. Keep
+local fixtures and automated Mailpit tests off staging.
 
 ## Documentation
 

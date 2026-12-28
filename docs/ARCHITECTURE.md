@@ -88,5 +88,23 @@ flowchart TD
 The public catalog remains static. The target adapter queries individual
 verified exams. Guest pages redirect signed-in users except for token flows.
 The browser handles input and tab signals. Next Proxy refreshes SSR cookies
-with getClaims. Pages and mutations verify identity with getUser. The
-dashboard remains a shell. No admin UI or social providers are included.
+with getClaims. Pages and mutations verify identity with getUser. No admin UI or social providers are included.
+
+## Phase 1.5 student experience
+
+Student navigation links to Dashboard, My Exams, discovery and Settings.
+The dashboard uses the signed-in profile's optional display name. Continue
+preparation opens a sole selected exam or discovery when there are zero or
+multiple choices. Each selected exam also has its own profile link.
+
+Discovery reuses the public catalog and grid with authenticated destinations.
+A family slug identifies a category. Individual exam slugs are scoped to
+their parent, so OSSSC recruitments retain separate targets. The server
+repository combines available_targets() with the owner's user_target_exams,
+then resolves slugs and authority names by exam UUID through published
+exams, exam_families and exam_authorities. Previously selected exams that
+lose eligibility are omitted. Missing records and failed reads are distinct.
+
+Only the individual control needs client state. A successful write refreshes
+the server view. Settings and onboarding retain their bulk save workflow.
+There are no test, attempt, ranking or recommendation data sources.
