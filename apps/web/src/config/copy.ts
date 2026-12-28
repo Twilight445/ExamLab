@@ -106,6 +106,12 @@ const pairs = {
   retry: ["Try again", "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"],
   loadingStudent: ["Loading your exams…", "ଆପଣଙ୍କ ପରୀକ୍ଷା ଲୋଡ୍ ହେଉଛି…"],
   mine: ["My exams", "ମୋ ପରୀକ୍ଷା"],
+  recentMocks: ["Recent mock scores", "ସାମ୍ପ୍ରତିକ ଅଭ୍ୟାସ ପରୀକ୍ଷା ମାର୍କ"],
+  historyError: ["Scores are temporarily unavailable.", "ମାର୍କ ଏବେ ଉପଲବ୍ଧ ନାହିଁ।"],
+  historyEmpty: [
+    "Complete a mock to see your score here.",
+    "ଏଠାରେ ମାର୍କ ଦେଖିବାକୁ ଅଭ୍ୟାସ ପରୀକ୍ଷା ଶେଷ କରନ୍ତୁ।",
+  ],
   series: ["Practice mock", "ଅଭ୍ୟାସ ପରୀକ୍ଷା"],
   saved: ["Saved questions", "ସଞ୍ଚିତ ପ୍ରଶ୍ନ"],
   settings: ["Settings", "ସେଟିଂସ୍"],

@@ -103,3 +103,6 @@ Confirm sender domain authentication and provider delivery limits.
 
 The local practice mock requires migration 20261225000700 after reconciling
 the six hosted versions. Keep the paper internal pending human review.
+
+Apply 20261225000800 after 20261225000700 for dashboard history.
+Check that a fresh account has no scores and a retake preserves the prior score.

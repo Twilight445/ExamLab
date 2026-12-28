@@ -673,6 +673,13 @@ export type Database = {
       };
       ensure_profile: { Args: Record<PropertyKey, never>; Returns: undefined };
       my_roles: { Args: Record<PropertyKey, never>; Returns: string[] };
+      practice_history: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          answers: Json;
+          finished_at: string;
+        }[];
+      };
       practice_mock: {
         Args: {
           attempt?: string;

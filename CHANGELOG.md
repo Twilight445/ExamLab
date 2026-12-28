@@ -3,6 +3,7 @@
 ## Unreleased — practice mock
 
 Added a timed practice paper, saved attempts, scoring and review. Deferred bulk imports.
+The dashboard now shows the last five completed practice scores with finish times in IST.
 
 ## Unreleased
 

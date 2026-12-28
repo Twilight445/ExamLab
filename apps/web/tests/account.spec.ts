@@ -188,6 +188,9 @@ test("Mailpit signup, profile, permissions, logout and recovery", async ({
   await expect(page).toHaveURL(/dashboard$/);
   expect(await access()).toBe(403);
   await expect(page.locator("main h1")).toHaveText("Welcome, Reader");
+  await expect(
+    page.getByText("Complete a mock to see your score here."),
+  ).toBeVisible();
   await page.goto("/mock");
   const clickMock = (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
@@ -205,6 +208,9 @@ test("Mailpit signup, profile, permissions, logout and recovery", async ({
   await clickMock("Retake mock");
   await expect(page.getByLabel("Mahanadi")).not.toBeChecked();
   await page.goto("/dashboard");
+  await expect(
+    page.getByRole("region", { name: "Recent mock scores" }).getByText("1/20"),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Manage exams" }).click();
   await expect(page).toHaveURL(origin + "/dashboard/exams");
   await expect(page.getByText(/No verified exams/)).toBeVisible();

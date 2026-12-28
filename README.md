@@ -51,3 +51,6 @@ After local Supabase setup run `pnpm db:migrate`, then sign in and choose
 The English paper has 20 AI-generated questions in 20 minutes, with one
 point per correct response and zero otherwise. This is unofficial practice.
 Require human review before publication. Bulk imports are deferred.
+
+After submission, the dashboard shows the latest five scores with completion
+times in Indian Standard Time. Starting another attempt preserves prior results.

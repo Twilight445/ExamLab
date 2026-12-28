@@ -146,3 +146,8 @@ Preserve mixed-v1 ordering, answers and explanations in server-only paper.ts
 because review scores are derived at read time. Version changes require a
 new identifier and dispatch by paper before introducing another paper.
 General test composition and attempt analytics remain future work.
+
+Migration 00800 adds practice_history(), an authenticated, owner-scoped
+read of the five latest completed mixed-v1 attempts. Expired attempts count
+at their deadline even before the next visit. Dashboard rendering grades
+responses server-side and passes only scores and IST finish times to the UI.

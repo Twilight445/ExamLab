@@ -1,3 +1,4 @@
+import { grade, prompts } from "@/features/mock/paper";
 import Link from "next/link";
 import { Compass, ArrowRight } from "lucide-react";
 import { account } from "@/features/account/access";
@@ -19,7 +20,15 @@ export async function generateMetadata() {
 export default async function Dashboard() {
   const { locale, t } = await language();
   const { db, profile } = await account("/dashboard");
-  const exams = await studentExams(db);
+  const [exams, history] = await Promise.all([
+    studentExams(db),
+    db.rpc("practice_history"),
+  ]);
+  const dates = new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Kolkata",
+  });
   const selected = exams?.filter((exam) => exam.selected);
   const name = profile?.display_name;
   const single = selected?.length === 1 ? selected[0] : undefined;
@@ -33,6 +42,37 @@ export default async function Dashboard() {
       <Link href="/mock" className="btn primary">
         {t.series} · 20 MCQs <ArrowRight size={18} />
       </Link>
+      <section aria-labelledby="recent" className="space-y-3">
+        <h2 id="recent">{t.recentMocks}</h2>
+        {history.error ? (
+          <p role="status">{t.historyError}</p>
+        ) : history.data.length === 0 ? (
+          <p>{t.historyEmpty}</p>
+        ) : (
+          <Card>
+            <ol className="divide-y">
+              {history.data.map(({ finished_at, answers }) => {
+                const { score } = grade(
+                  answers as Record<number, number | null>,
+                );
+                return (
+                  <li
+                    key={finished_at}
+                    className="flex flex-wrap items-center justify-between gap-2 py-3"
+                  >
+                    <time dateTime={finished_at}>
+                      {dates.format(new Date(finished_at))} IST
+                    </time>
+                    <strong className="tabular-nums">
+                      {score}/{prompts.length}
+                    </strong>
+                  </li>
+                );
+              })}
+            </ol>
+          </Card>
+        )}
+      </section>
       <section className="space-y-4">
         <div className="row justify-between">
           <h2>{t.mine}</h2>
